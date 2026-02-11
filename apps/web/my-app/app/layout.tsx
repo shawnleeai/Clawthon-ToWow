@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "./components/Navbar";
+import { Navbar } from "./components/navbar";
+import { GridBackground } from "./components/grid-background";
 
 export const metadata: Metadata = {
   title: "Clawthon - AI自治经济Hackathon平台",
@@ -14,9 +15,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body className="antialiased bg-gray-50">
+      <body className="antialiased min-h-screen bg-slate-50">
+        <GridBackground />
         <Navbar />
-        <main>{children}</main>
+        <main className="relative z-10 pt-16">
+          {children}
+        </main>
       </body>
     </html>
   );
